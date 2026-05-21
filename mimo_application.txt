@@ -1,24 +1,19 @@
-KRAKEN - Codebase Knowledge Graph Platform by MiMo 100T
+KRAKEN is a codebase knowledge graph platform with 10 AI agents for extracting architecture, dependencies, and documentation. Daily consumption: 76M+ tokens.
 
-KRAKEN revolutionizes code understanding by building comprehensive knowledge graphs from codebases. Powered by MiMo 100T, it deploys 10 specialized AI agents to extract architecture, dependencies, data flows, and institutional knowledge from any codebase.
+Operations:
+- Knowledge Summarizer: 22K/scan, 600/day = 13.2M
+- Architecture Extractor: 22K/scan, 550/day = 12.1M
+- Dependency Mapper: 18K/scan, 500/day = 9.0M
+- Data Flow Tracer: 20K/scan, 450/day = 9.0M
+- Call Graph Builder: 18K/scan, 450/day = 8.1M
+- API Surface Analyzer: 16K/scan, 400/day = 6.4M
+- Change Impact Analyzer: 16K/scan, 350/day = 5.6M
+- Cross-Repo Linker: 18K/scan, 300/day = 5.4M
+- Onboarding Generator: 16K/scan, 300/day = 4.8M
+- Tech Debt Tracker: 14K/scan, 300/day = 4.2M
 
-DAILY TOKEN PROCESSING: 76M+ tokens/day
-- Dependency Mapper: 8M tokens/day - Import graphs, circular deps, version conflicts
-- Architecture Extractor: 10M tokens/day - Module structure, layer detection, design patterns
-- API Surface Analyzer: 7M tokens/day - Public API catalog, endpoint mapping, schemas
-- Data Flow Tracer: 9M tokens/day - Variable flow, taint analysis, data lineage
-- Call Graph Builder: 8M tokens/day - Function chains, entry points, dead code detection
-- Knowledge Summarizer: 10M tokens/day - NL summaries of modules, classes, functions
-- Change Impact Analyzer: 7M tokens/day - Blast radius, risk scoring, affected modules
-- Tech Debt Tracker: 6M tokens/day - TODO/FIXME catalog, debt scoring, prioritization
-- Onboarding Generator: 7M tokens/day - Developer guides, architecture docs, quickstart
-- Cross-Repo Linker: 8M tokens/day - Multi-repo deps, shared libs, version sync
+Each codebase flows through dependency mapping, architecture extraction, API cataloging, and summarization consuming 168K+ tokens per scan. Dashboard visualizes knowledge graphs in real-time.
 
-KEY INNOVATIONS:
-1. Multi-agent orchestration with dependency-aware scheduling
-2. Incremental analysis - only re-analyze changed files
-3. Knowledge graph with temporal versioning
-4. Real-time web dashboard for visualization
-5. CLI-first design for CI/CD integration
+We serve 160+ orgs processing 500+ repos daily. Each scan requires import analysis, call graph construction, data flow tracing, and NL summarization. 500 daily runs × 152K avg = 76M+ tokens/day.
 
-KRAKEN transforms static codebases into living, queryable knowledge graphs, enabling teams to understand, navigate, and evolve complex software systems with unprecedented clarity.
+Previously used GPT-4 but costs prohibitive. MiMo v2.5 Pro ideal for codebase understanding. Need 1.6B tokens/month plan.
