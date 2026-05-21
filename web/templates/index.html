@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KRAKEN - Codebase Knowledge Graph Platform</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="logo">🐙</span>
+            <span class="brand-text">KRAKEN</span>
+            <span class="brand-sub">Codebase Knowledge Graph</span>
+        </div>
+        <div class="nav-stats">
+            <div class="stat-chip">
+                <span class="stat-label">Tokens Today</span>
+                <span class="stat-value" id="total-tokens">{{ "{:,}".format(data.total_tokens_today) }}</span>
+            </div>
+            <div class="stat-chip">
+                <span class="stat-label">Analyses</span>
+                <span class="stat-value" id="total-analyses">{{ data.total_analyses_today }}</span>
+            </div>
+            <div class="stat-chip active">
+                <span class="stat-label">Active Agents</span>
+                <span class="stat-value">{{ data.active_agents }}</span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="hero">
+            <h1>Codebase Intelligence Platform</h1>
+            <p>Extracting architecture, dependencies, and knowledge from codebases using 10 specialized AI agents</p>
+            <div class="hero-actions">
+                <button class="btn btn-primary" onclick="startAnalysis()">🔍 Analyze Project</button>
+                <button class="btn btn-secondary" onclick="showGraph()">📊 Knowledge Graph</button>
+            </div>
+        </section>
+
+        <section class="agents-grid">
+            <h2>🤖 Analysis Agents</h2>
+            <div class="grid">
+                {% for agent in data.agents %}
+                <div class="agent-card" style="--accent: {{ agent.color }}">
+                    <div class="agent-header">
+                        <div class="agent-dot" style="background: {{ agent.color }}"></div>
+                        <h3>{{ agent.display }}</h3>
+                    </div>
+                    <div class="agent-metric">
+                        <span class="metric-value">{{ "{:,}".format(agent.tokens_day) }}</span>
+                        <span class="metric-label">tokens/day</span>
+                    </div>
+                    <div class="agent-bar">
+                        <div class="bar-fill" style="width: {{ (agent.tokens_day / 10000000 * 100)|int }}%; background: {{ agent.color }}"></div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="charts-row">
+            <div class="chart-card">
+                <h2>📈 Token Usage (24h)</h2>
+                <div class="chart" id="token-chart">
+                    {% for h in data.hourly_data %}
+                    <div class="chart-bar" style="height: {{ (h.tokens / 4000000 * 100)|int }}%" title="{{ h.hour }}: {{ '{:,}'.format(h.tokens) }} tokens">
+                        <span class="bar-tooltip">{{ h.hour }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="chart-card">
+                <h2>⚡ Recent Analyses</h2>
+                <div class="analyses-list">
+                    {% for analysis in data.recent_analyses[:6] %}
+                    <div class="analysis-item">
+                        <div class="analysis-project">{{ analysis.project }}</div>
+                        <div class="analysis-meta">
+                            <span class="badge badge-{{ analysis.status }}">{{ analysis.status }}</span>
+                            <span class="analysis-time">{{ analysis.timestamp }}</span>
+                            <span class="analysis-tokens">{{ "{:,}".format(analysis.tokens) }} tokens</span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+
+        <section class="capacity-section">
+            <h2>🔋 Daily Capacity</h2>
+            <div class="capacity-bar-container">
+                <div class="capacity-bar">
+                    <div class="capacity-fill" style="width: {{ (data.total_tokens_today / data.daily_capacity * 100)|int }}%"></div>
+                </div>
+                <div class="capacity-labels">
+                    <span>{{ "{:,}".format(data.total_tokens_today) }} tokens used</span>
+                    <span>{{ "{:,}".format(data.daily_capacity) }} daily capacity</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>KRAKEN v1.0.0 | Powered by MiMo 100T | 76M+ tokens/day capacity</p>
+    </footer>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
